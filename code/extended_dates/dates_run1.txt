@@ -1,0 +1,22 @@
+# batch 1: dates whose 42-day window is covered by the partial ERA5 file (to 2015-07-31)
+20070106 winter
+20080106 winter
+20090106 winter
+20100106 winter
+20110106 winter
+20120106 winter
+20130106 winter
+20140106 winter
+20150106 winter
+20070701 summer
+20080701 summer
+20090701 summer
+20100701 summer
+20110701 summer
+20120701 summer
+20130701 summer
+20140701 summer
+20070925 ministry_NE_wind_autumn
+20080126 ministry_winter_storm
+20080717 ministry_summer_swell
+20101209 ministry_extreme_winter_storm

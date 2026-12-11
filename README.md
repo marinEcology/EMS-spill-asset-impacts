@@ -1,0 +1,31 @@
+# EMS-spill-asset-impacts
+
+Code for **"Quantifying multi-sectoral impacts of potential offshore hydrocarbon spills"**
+(Lapidot, Pertzelan, Shabtay, Ramon, Sa'ar Minhar & Berenshtein; submitted to *Nature Sustainability*).
+
+Private during peer review. Access for editors and reviewers on request to the corresponding author
+(Igal Berenshtein, iberensht@univ.haifa.ac.il). The repository will be made public and archived on Zenodo
+with a DOI on publication.
+
+## Contents
+
+| Folder | What |
+|---|---|
+| `code/simulation/` | OpenDrift/OpenOil (v1.14.8) spill simulations: 6 release sites x 12 release dates x 3 volumes (300, 3,000, 30,000 t) x 2 oils (Generic Medium Crude, Sable Island Condensate), CMEMS 1/24° currents, ERA5 winds, CMEMS waves; SLURM scripts for the Haifa Hive cluster |
+| `code/postprocessing/` | Gridding of particle output to 4D concentrations (0.01° x 14 depth layers), exposure hours above asset thresholds, Python re-implementation and check of the MATLAB post-processing |
+| `code/nested_selips/` | Sensitivity analysis with SELIPS (~1 km) nested in CMEMS: forcing build, runs, post-processing, comparison figures (Supplementary Section 5) |
+| `code/extended_dates/` | Robustness runs for 45 additional release dates, 2007–2025 (Supplementary Section 2) |
+| `code/figures/` | Python (matplotlib) scripts for the main and supplementary figures |
+| `matlab_R/` | MATLAB and R scripts for exposure days, economic losses (disruption fraction f(C)) and summary tables |
+
+## Data
+
+- Ocean currents: CMEMS Mediterranean Sea Physics Reanalysis (MEDSEA_MULTIYEAR_PHY_006_004); waves: CMEMS Global Ocean Waves Reanalysis; winds: ECMWF ERA5.
+- SELIPS currents: Israel Oceanographic and Limnological Research (IOLR), available from IOLR on request.
+- Asset geometries: Society for the Protection of Nature in Israel.
+- Model output (concentration fields, several TB) is not included; summary tables of exposure days and losses are.
+
+## Running
+
+File paths at the top of each script point to the authors' machines (Hive cluster, lab workstation) and must be edited.
+Main dependencies: Python 3.11, OpenDrift 1.14.8, adios_db 1.2.7, numpy, xarray, netCDF4, pandas, geopandas, matplotlib, cartopy.

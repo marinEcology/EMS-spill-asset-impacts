@@ -1,0 +1,50 @@
+"""Create revised main-figure scripts (extended CMEMS set) from the existing ones by replacing their data inputs."""
+import re, os
+W = '/data/iberenshtein/oil_figs/figs_ext'; F = f'{W}/src'
+HDR = ("import sys; sys.path.insert(0, '/data/iberenshtein/oil_figs/fig1data'); sys.path.insert(0, '%s')\n" % W)
+def rd(n): return open(f'{F}/{n}', encoding='utf-8').read()
+def wr(n, s): open(f'{W}/{n}', 'w', encoding='utf-8').write(s); print('wrote', n)
+D = f'{W}/data'
+LOADMAIN = (f"d = pd.read_pickle('{D}/summary_all_ext.pkl'); d = d[d.set.isin(['original', 'new'])]\n"
+            f"NSC = d[['date']].drop_duplicates().shape[0]\n")
+# ---- Fig 3: rank matrices (old Fig 6)
+s = rd('fig6.py')
+s = s.replace("from figlib import *", HDR + "from figlib import *")
+s = s.replace("d = pd.read_pickle(f'{DATA}/summary_all.pkl')\n", LOADMAIN)
+s = s.replace("k = pd.read_excel(f'{UP}/c3fde648-EconomicKeys.xlsx')\nloss = dict(zip(k['Asset name'], k['Loss per day (USD million)']))\n", "")
+s = s.replace("x['cost'] = x.days * x.AssetName.map(loss)", "x['cost'] = x.cost_musd")
+s = s.replace("E = x.groupby(['SpillSite', 'Asset type']).days.sum().unstack()", "E = x.groupby(['SpillSite', 'Asset type']).days.sum().unstack() / NSC")
+s = s.replace("Cst = x.groupby(['SpillSite', 'Asset type']).cost.sum().unstack().drop(columns='MPAs')",
+              "Cst = x.groupby(['SpillSite', 'Asset type']).cost.sum().unstack().drop(columns='MPAs') / NSC")
+s = s.replace("'Values: cumulative exposure days'", "'Values: mean exposure days per scenario'")
+s = s.replace("'Values: cumulative closure cost (US$ M)'", "'Values: mean potential loss per scenario (US$ M)'")
+s = s.replace("lambda v: f'{v:,.1f} d' if v > 0 else '0'", "lambda v: f'{v:,.2f} d' if 0 < v < 1 else (f'{v:,.1f} d' if v > 0 else '0')")
+s = s.replace("save(fig, 'Fig6_rank_matrices')", "save(fig, 'Fig3_rank_matrices')")
+assert 'NSC' in s and 'cost_musd' in s; wr('fig3_ranks.py', s)
+# ---- Fig 5: connectivity Sankeys (old Fig 4)
+s = rd('fig4.py')
+s = s.replace("from figlib import *", HDR + "from figlib import *")
+s = s.replace("d = pd.read_pickle(f'{DATA}/summary_all.pkl')\n", LOADMAIN)
+s = s.replace("save(fig, 'Fig4_connectivity')", "save(fig, 'Fig5_connectivity')")
+assert 'summary_all_ext' in s; wr('fig5_connectivity.py', s)
+# ---- Fig 4: concentration maps (old Fig 2)
+s = rd('fig2.py')
+s = s.replace("from figlib import *", HDR + "from figlib import *")
+a = s.index("z = np.load("); b = s.index("Lall = L.max(0)\n") + len("Lall = L.max(0)\n")
+s = s[:a] + (f"z = np.load('{D}/maps_30000t.npz')\nlon = z['lon']; lat = z['lat']\nLall = np.log10(z['cmax_all'] + 1)\n"
+             "LS = {k: np.log10(z['site_' + k] + 1) for k in ['E54', 'E65', 'H', 'I', 'G', 'Tamar']}\nNRUN = int(z['n'])\n") + s[b:]
+s = s.replace("Fs = gaussian_filter(L[site == k].max(0), 1.5)", "Fs = gaussian_filter(LS[k], 1.5)")
+s = s.replace("'All sites, n = 144'", "f'All sites, n = {NRUN:,}'")
+s = s.replace("{k: float((L[site == k].max(0) > THR).sum()) for k in order}", "{k: float((LS[k] > THR).sum()) for k in order}")
+s = s.replace("save(fig, 'Fig2_max_concentration')", "save(fig, 'Fig4_max_concentration')")
+assert 'maps_30000t' in s and 'LS[k]' in s; wr('fig4_maps.py', s)
+# ---- Fig 6: worst case (currents version)
+s = rd('fig6_quiver.py')
+s = s.replace("sys.path.insert(0, '/data/iberenshtein/oil_figs/fig1data')", "sys.path.insert(0, '/data/iberenshtein/oil_figs/fig1data'); sys.path.insert(0, '%s')" % W)
+s = s.replace("df = pd.read_csv('/data/iberenshtein/oil_figs/fig1data/Fig5_source_data.csv')", f"df = pd.read_csv('{D}/worst_case_source_data.csv')")
+a = s.index("z = np.load("); b = s.index("F = np.log10(z['cmax'][k] + 1)\n") + len("F = np.log10(z['cmax'][k] + 1)\n")
+s = s[:a] + f"z = np.load('{D}/maps_30000t.npz')\nlon = z['lon']; lat = z['lat']\nF = np.log10(z['worst'] + 1)\n" + s[b:]
+s = s.replace("q_ = np.load('/data/iberenshtein/oil_figs/si_season/cur/mean_20180615.npz')", f"q_ = np.load('{D}/mean_current_20150701.npz')")
+s = s.replace("'30,000 t crude oil\\n15 June 2018'", "'30,000 t crude oil\\n1 July 2015'")
+s = s.replace("save(fig, 'Fig6_worst_case_currents')", "save(fig, 'Fig6_worst_case')")
+assert 'worst_case_source_data' in s and 'mean_current_20150701' in s and '1 July 2015' in s; wr('fig6_worst.py', s)
