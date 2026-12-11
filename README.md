@@ -11,12 +11,14 @@ with a DOI on publication.
 
 | Folder | What |
 |---|---|
+| `code/simulation_original/` | Original OpenDrift/OpenOil scenario scripts (CMEMS and SELIPS-nested runs) used for the main analysis |
 | `code/simulation/` | OpenDrift/OpenOil (v1.14.8) spill simulations: 6 release sites x 12 release dates x 3 volumes (300, 3,000, 30,000 t) x 2 oils (Generic Medium Crude, Sable Island Condensate), CMEMS 1/24° currents, ERA5 winds, CMEMS waves; SLURM scripts for the Haifa Hive cluster |
 | `code/postprocessing/` | Gridding of particle output to 4D concentrations (0.01° x 14 depth layers), exposure hours above asset thresholds, Python re-implementation and check of the MATLAB post-processing |
 | `code/nested_selips/` | Sensitivity analysis with SELIPS (~1 km) nested in CMEMS: forcing build, runs, post-processing, comparison figures (Supplementary Section 5) |
 | `code/extended_dates/` | Robustness runs for 45 additional release dates, 2007–2025 (Supplementary Section 2) |
 | `code/figures/` | Python (matplotlib) scripts for the main and supplementary figures |
-| `matlab_R/` | MATLAB and R scripts for exposure days, economic losses (disruption fraction f(C)) and summary tables |
+| `matlab_R/` | MATLAB scripts: gridding of particle output to concentrations (`Oil_Conc_map.m`), exposure days above asset thresholds (`Days_above_threshold_*.m`) and economic losses with the disruption fraction f(C) (`EconomicCost_*.m`) |
+| `data_derived/` | Derived tables behind the figures: exposure days and losses per scenario and asset (`Summary300t/3000t/30000t.xlsx`, `SELIPS_Summary30000t.xlsx`) and daily losses per asset (`EconomicKeys.xlsx`) |
 
 ## Data
 
