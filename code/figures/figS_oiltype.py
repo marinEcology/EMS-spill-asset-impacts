@@ -1,13 +1,14 @@
+import os
 """Supplementary figure: crude vs condensate (30,000 t), max concentration maps for 4 paired scenarios + 500 ppb footprint overlap."""
 import sys, numpy as np, pandas as pd, matplotlib as mpl, matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 from matplotlib.colors import ListedColormap
 from scipy.ndimage import gaussian_filter
-sys.path.insert(0, '/mnt/user-data/outputs/figures/code')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figlib import *
 style()
-OUT = '/home/claude/oilcomp'
-z = np.load('/mnt/user-data/uploads/oil_figs/cmax30000.npz')
+OUT = os.environ.get('OUT_DIR', 'figures_out')
+z = np.load(os.environ.get('CMAX_NPZ', 'cmax30000.npz'))  # gridded max concentrations (see README)
 lon = np.round(np.unique(z['lon']), 2); lat = np.round(np.unique(z['lat']), 2)
 SEAS = {'20170701':'summer','20180615':'summer','20190701':'summer','20200625':'summer',
         '20170106':'winter','20171201':'winter','20190106':'winter','20200106':'winter',
