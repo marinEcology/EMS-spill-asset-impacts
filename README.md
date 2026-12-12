@@ -3,7 +3,7 @@
 Code for **"Quantifying multi-sectoral impacts of potential offshore hydrocarbon spills"**
 (Lapidot, Pertzelan, Shabtay, Ramon, Sa'ar Minhar & Berenshtein; submitted to *Nature Sustainability*).
 
-Private during peer review. Access for editors and reviewers on request to the corresponding author
+Provided to editors and reviewers as Supplementary Software. It will be made public on GitHub and archived on Zenodo with a DOI upon publication. Hard-coded paths in some scripts (Windows, HPC) point to the original computing environments and need to be adjusted locally.
 (Igal Berenshtein, iberensht@univ.haifa.ac.il). The repository will be made public and archived on Zenodo
 with a DOI on publication.
 
