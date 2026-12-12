@@ -17,7 +17,7 @@ with a DOI on publication.
 | `code/nested_selips/` | Sensitivity analysis with SELIPS (~1 km) nested in CMEMS: forcing build, runs, post-processing, comparison figures (Supplementary Section 5) |
 | `code/extended_dates/` | Robustness runs for 45 additional release dates, 2007–2025 (Supplementary Section 2) |
 | `code/figures/` | Python (matplotlib) scripts for the main and supplementary figures |
-| `matlab_R/` | MATLAB scripts: gridding of particle output to concentrations (`Oil_Conc_map.m`), exposure days above asset thresholds (`Days_above_threshold_*.m`) and economic losses with the disruption fraction f(C) (`EconomicCost_*.m`) |
+| `matlab/` | MATLAB scripts: gridding of particle output to concentrations (`Oil_Conc_map.m`), exposure days above asset thresholds (`Days_above_threshold_*.m`) and economic losses with the disruption fraction f(C) (`EconomicCost_*.m`) |
 | `data_derived/` | Derived tables behind the figures: exposure days and losses per scenario and asset (`Summary300t/3000t/30000t.xlsx`, `SELIPS_Summary30000t.xlsx`) and daily losses per asset (`EconomicKeys.xlsx`) |
 
 ## Data
