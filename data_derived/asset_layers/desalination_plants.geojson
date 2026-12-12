@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "desalination_plants",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Ashdod" }, "geometry": { "type": "Point", "coordinates": [ 34.649142409847322, 31.86320710097986 ] } },
+{ "type": "Feature", "properties": { "name": "Ashkelon" }, "geometry": { "type": "Point", "coordinates": [ 34.507948490167387, 31.63766472856874 ] } },
+{ "type": "Feature", "properties": { "name": "Hadera" }, "geometry": { "type": "Point", "coordinates": [ 34.869824007707514, 32.464544142477173 ] } },
+{ "type": "Feature", "properties": { "name": "Maagan Michael" }, "geometry": { "type": "Point", "coordinates": [ 34.90601228798748, 32.566794861626647 ] } },
+{ "type": "Feature", "properties": { "name": "Palmahim" }, "geometry": { "type": "Point", "coordinates": [ 34.688119036630475, 31.93539895859648 ] } },
+{ "type": "Feature", "properties": { "name": "Sorek 1" }, "geometry": { "type": "Point", "coordinates": [ 34.691068787262942, 31.941460079080432 ] } },
+{ "type": "Feature", "properties": { "name": "Sorek 2" }, "geometry": { "type": "Point", "coordinates": [ 34.690664109083336, 31.938523749890255 ] } },
+{ "type": "Feature", "properties": { "name": "Western Galilee" }, "geometry": { "type": "Point", "coordinates": [ 35.064452356917698, 32.973307928358125 ] } }
+]
+}

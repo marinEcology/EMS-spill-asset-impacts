@@ -31,3 +31,6 @@ with a DOI on publication.
 
 File paths at the top of each script point to the authors' machines (Hive cluster, lab workstation) and must be edited.
 Main dependencies: Python 3.11, OpenDrift 1.14.8, adios_db 1.2.7, numpy, xarray, netCDF4, pandas, geopandas, matplotlib, cartopy.
+
+## Asset layers
+`data_derived/asset_layers/` holds the MPA, desalination-plant, port-analysis-area, power-plant, EEZ and release-site layers (WGS84; GeoPackage and GeoJSON). See its README.
