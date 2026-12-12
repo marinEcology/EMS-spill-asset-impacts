@@ -63,12 +63,12 @@ def sankey(ax, g, assets, rename, ckey):
         ax.add_patch(plt.Rectangle((0, yl[s] - h), NODE_W, h, fc=SITE_C[s], ec='none', zorder=3))
     labL = spread([yl[s] - F.loc[s].sum()*sc/2 for s in srcs], 0.06)
     for s, yc in zip(srcs, labL):
-        ax.text(-0.215, yc, s, ha='right', va='center', fontsize=6, fontweight='bold')
+        ax.text(-0.30, yc, s, ha='right', va='center', fontsize=6, fontweight='bold')
         ax.text(-0.02, yc, f'{100*F.loc[s].sum()/tot:.0f}%', ha='right', va='center', fontsize=5, color=MUTED)
     for a in assets:
         h = max(F[a].sum()*sc2, 0.004)
         ax.add_patch(plt.Rectangle((1 - NODE_W, yr[a] - h), NODE_W, h, fc='#4D4D4D', ec='none', zorder=3))
-    DX = 0.16 + max(len(n)*(0.05 if n.isupper() else 0.032) for n in (rename.get(a, a) for a in assets))   # days column just right of the longest name
+    DX = 0.16 + max(len(n)*(0.066 if n.isupper() else 0.043) for n in (rename.get(a, a) for a in assets))   # days column just right of the longest name
     labR = spread([yr[a] - max(F[a].sum()*sc2, 0.004)/2 for a in assets], 0.055)
     for a, yc in zip(assets, labR):
         ax.text(1.02, yc, f'{rename.get(a, a)}', ha='left', va='center', fontsize=5.5)
@@ -86,7 +86,7 @@ for (key, ckey, title, thr, assets, ren), (x0, y0), lab in zip(PANELS, pos, 'abc
     sankey(ax, x[x['Asset type'] == key], assets, ren, ckey)
     add_icon(fig, x0 + 0.045, y0 + 0.41, ckey, d_mm=4.2, fig_w_mm=W, fig_h_mm=H)
     fig.text(x0 + 0.065, y0 + 0.41, f'{title}', fontsize=6.5, fontweight='bold', va='center')
-    fig.text(x0 + 0.065 + 0.007*len(title) + 0.03, y0 + 0.41, thr, fontsize=5.5, color=MUTED, va='center')
+    fig.text(x0 + 0.065 + 0.0098*len(title) + 0.03, y0 + 0.41, thr, fontsize=5.5, color=MUTED, va='center')
     fig.text(x0, y0 + 0.41, lab, fontsize=8, fontweight='bold', va='center')
 fig.text(0.07, 0.505, '', fontsize=5)
 save(fig, 'SuppFig8_connectivity_SELIPS')

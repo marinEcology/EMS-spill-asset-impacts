@@ -1,0 +1,13 @@
+model,oil,f_C,total_busd,Desalination Plants_busd,MPAs_busd,Ports_busd,Power Plants_busd
+CMEMS,crude,linear,2.097,0.007,0.0,0.086,2.004
+CMEMS,crude,loglinear,5.043,0.007,0.0,0.172,4.864
+CMEMS,crude,binary,21.906,0.008,0.0,0.53,21.368
+CMEMS,condensate,linear,0.152,0.003,0.0,0.01,0.139
+CMEMS,condensate,loglinear,0.45,0.003,0.0,0.028,0.42
+CMEMS,condensate,binary,3.031,0.004,0.0,0.149,2.878
+SELIPS,crude,linear,7.939,0.012,0.0,0.105,7.822
+SELIPS,crude,loglinear,15.889,0.012,0.0,0.229,15.648
+SELIPS,crude,binary,46.161,0.013,0.0,0.739,45.408
+SELIPS,condensate,linear,0.615,0.005,0.0,0.015,0.595
+SELIPS,condensate,loglinear,1.714,0.006,0.0,0.038,1.67
+SELIPS,condensate,binary,10.379,0.007,0.0,0.176,10.195

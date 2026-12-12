@@ -136,5 +136,17 @@ from matplotlib.font_manager import FontProperties as _FP
 _orig_set_size = _FP.set_size
 def _set_size_min(self, size):
     _orig_set_size(self, size)
-    if self._size < 6: self._size = 6.0
+    import os as _os
+    _mn=float(_os.environ.get('MINFONT','6'))
+    if self._size < _mn: self._size = _mn
 _FP.set_size = _set_size_min
+
+import os as _os, matplotlib.pyplot as _plt
+_FS=float(_os.environ.get('FIGSCALE','1'))
+if _FS!=1:
+    _orig_fig=_plt.figure
+    def _fig(*a, **k):
+        if 'figsize' in k: k['figsize']=(k['figsize'][0]*_FS, k['figsize'][1]*_FS)
+        return _orig_fig(*a, **k)
+    _plt.figure=_fig
+    import matplotlib.figure as _mf

@@ -1,0 +1,16 @@
+site,asset_type,asset,exposure_days,cost_musd,threshold_ppb
+E65,Desalination plants,Maagan Michael,0.42,,300
+E65,Desalination plants,Hadera,0.29,0.054,300
+E65,Desalination plants,Sorek 1,1.58,0.443,300
+E65,Desalination plants,Palmahim,1.5,0.283,300
+E65,Desalination plants,Ashdod,1.46,0.309,300
+E65,Desalination plants,Ashkelon,1.42,0.513,300
+E65,Desalination plants,Sorek 2,1.5,0.5,300
+E65,Ports,Hadera,2.17,,1000
+E65,Ports,HMB,3.29,,1000
+E65,Ports,Ashdod,7.29,6.85,1000
+E65,Ports,Ashkelon,4.83,,1000
+E65,Power plants,Hadera,0.71,26.153,1000
+E65,Power plants,Tel Aviv,1.67,10.785,1000
+E65,Power plants,Ashdod,4.21,180.013,1000
+E65,Power plants,Ashkelon,5.12,334.571,1000

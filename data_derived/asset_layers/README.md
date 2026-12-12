@@ -11,4 +11,6 @@ Spatial layers used to compute asset exposure (Methods; Fig. 1). One GeoPackage 
 | `israel_eez` | 1 | Outline of Israel's exclusive economic zone. |
 | `release_sites` | 6 | Offshore release locations and release depths (Supplementary Table S1). |
 
+Licence: these geometries are © Society for the Protection of Nature in Israel (SPNI) and are not covered by the MIT licence of the code; please contact SPNI for reuse.
+
 Source: asset layers compiled by the Society for the Protection of Nature in Israel (SPNI) for this study (MPA boundaries as of January 2024); exported to WGS84 with `code/figures/submission/export_asset_layers*.py`.

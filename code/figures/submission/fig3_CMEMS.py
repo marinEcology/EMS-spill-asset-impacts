@@ -25,17 +25,17 @@ def matrix(ax, V, cols, fmt, unit):
         for j, (key, _) in enumerate(cols):
             r = R.loc[s, key]; v = V.loc[s, key]
             ax.add_patch(plt.Rectangle((j, i), 0.96, 0.92, fc=cmap(norm(r)), ec='none'))
-            ax.text(j + 0.48, i + 0.36, f'{int(r)}', ha='center', va='center', fontsize=7, fontweight='bold', color=INK)
-            ax.text(j + 0.48, i + 0.68, fmt(v), ha='center', va='center', fontsize=5, color='#333333')
+            ax.text(j + 0.48, i + 0.30, f'{int(r)}', ha='center', va='center', fontsize=7, fontweight='bold', color=INK)
+            ax.text(j + 0.48, i + 0.74, fmt(v), ha='center', va='center', fontsize=5, color='#333333')
         m = R.loc[s, 'Mean rank']
         ax.add_patch(plt.Rectangle((nC + 0.25, i), 0.96, 0.92, fc=cmap(norm(m)), ec='none'))
         ax.text(nC + 0.73, i + 0.46, f'{m:.1f}', ha='center', va='center', fontsize=7, fontweight='bold', color=INK)
         ax.text(-0.12, i + 0.46, s, ha='right', va='center', fontsize=6.5, fontweight='bold')
     ax.set_xlim(-0.6, nC + 1.3); ax.set_ylim(len(order) + 0.05, -1.25); ax.axis('off')
     for j, (key, ck) in enumerate(cols):
-        ax.text(j + 0.48, -0.15, ck.replace('Desalination plants', 'Desalination\nplants').replace('Marine', 'Marine'),
+        ax.text(j + 0.48, -0.08, ck.replace('Desalination plants', 'Desalination\nplants').replace('Marine', 'Marine'),
                 ha='center', va='bottom', fontsize=5.5, linespacing=1.1)
-    ax.text(nC + 0.73, -0.15, 'Mean\nrank', ha='center', va='bottom', fontsize=5.5, linespacing=1.1)
+    ax.text(nC + 0.73, -0.08, 'Mean\nrank', ha='center', va='bottom', fontsize=5.5, linespacing=1.1)
     ax.text(nC + 1.3, len(order) + 0.05, unit, ha='right', va='top', fontsize=5, color=MUTED)
     return order
 
@@ -51,7 +51,7 @@ fig.text(0.53, 0.97, 'b', fontsize=8, fontweight='bold', va='top'); fig.text(0.5
 for ax, cols in [(axA, COLS), (axB, COLS[1:])]:
     for j, (_, ck) in enumerate(cols):
         fx, fy = fig.transFigure.inverted().transform(ax.transData.transform((j + 0.48, -0.95)))
-        add_icon(fig, fx, fy, ck, d_mm=3.8, fig_w_mm=W, fig_h_mm=H)
+        add_icon(fig, fx, fy + 0.035, ck, d_mm=3.8, fig_w_mm=W, fig_h_mm=H)
 cax = fig.add_axes([0.925, 0.2, 0.013, 0.5])
 cb = mpl.colorbar.ColorbarBase(cax, cmap=cmap, norm=norm, ticks=range(1, 7)); cb.outline.set_linewidth(0.4)
 cb.ax.tick_params(width=0.4, length=2); cb.set_label('Impact rank (1 = lowest, 6 = highest)')

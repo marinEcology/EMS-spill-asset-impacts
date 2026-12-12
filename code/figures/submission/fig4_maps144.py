@@ -80,9 +80,9 @@ for n, k in enumerate(order):
 cax = fig.add_axes([0.875, 0.25, 0.012, 0.55])
 cb = fig.colorbar(im, cax=cax, extend='max'); cb.outline.set_linewidth(0.4); cb.ax.tick_params(width=0.4, length=2)
 cb.set_label('Maximum oil concentration, log$_{10}$(C$_{max}$ + 1) (ppb)')
-cb.ax.axhline(THR, color='k', lw=0.6)
+pass  # 500 ppb tick on colour bar removed
 cax.text(1.0, THR, '', fontsize=5)
-cax.text(-0.5, THR, '500 ppb', fontsize=5, ha='right', va='center', transform=cax.get_yaxis_transform())
+if False: cax.text(-0.5, THR, '500 ppb', fontsize=5, ha='right', va='center', transform=cax.get_yaxis_transform())
 from matplotlib.patches import Patch
 if False: fig.legend(handles=[Patch(fc=mpl.colormaps['Greys'](0.4), label='All sites: maximum concentration (as in a); dashed: all-site >500 ppb extent'),
                     Patch(fc=FOOT, alpha=0.7, ec='#0B5E66', lw=0.5, label='Area where this site exceeds 500 ppb (extent only)')],

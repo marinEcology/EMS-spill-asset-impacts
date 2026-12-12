@@ -48,14 +48,14 @@ SITE_COLOR = '#3C3C3C'
 FIG_W, FIG_H = 180, 100          # mm (Nature Sustainability double column)
 X_SITE, X_TYPE, X_ASSET = 0.0, 1.05, 2.15
 NODE_W = 0.045
-X_DAYS = X_ASSET + 0.92          # right edge of the days column
-X_DOT = X_DAYS - 0.20            # x of the exposure-size circles
+X_DAYS = X_ASSET + 1.22          # right edge of the days column
+X_DOT = X_DAYS - 0.25            # x of the exposure-size circles
 DOT_MAX_MS, DOT_REF = 9.0, 7.5   # marker diameter (pt) at DOT_REF days; circle AREA is proportional to days
 
 
 def dot_ms(d):
     return max(1.6, DOT_MAX_MS*np.sqrt(max(d, 0)/DOT_REF))   # 1.6 pt floor keeps tiny values visible
-COST_X0, COST_X1 = 3.30, 4.55    # cost-bar axis extent
+COST_X0, COST_X1 = 3.58, 4.64    # cost-bar axis extent
 LOG_MIN, LOG_MAX = -2, 4         # 0.01 .. 10,000 US$ M
 GAP_TYPE, GAP_ASSET, GAP_GROUP, MIN_SLOT = 0.085, 0.010, 0.045, 0.036
 RIBBON_ALPHA = 0.38
@@ -167,7 +167,7 @@ def sankey3(df, out='Fig5_sankey', scenario='', fig=None, rect=(0.0, 0.0, 1.0, 1
         ribbon(ax, X_SITE + NODE_W/2, y_src, y_src - h, X_TYPE - NODE_W/2, y_type, y_type - h, col)
         ax.add_patch(plt.Rectangle((X_TYPE - NODE_W/2, y_type - h), NODE_W, h, fc=col, ec='none', zorder=3))
         add_icon(fig, ax, X_TYPE - NODE_W/2 + 0.055, y_type + 0.032, t, col)
-        ax.text(X_TYPE - NODE_W/2 + 0.15, y_type + 0.032, t, ha='left', va='center', fontsize=6.5, fontweight='bold', color=INK, zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='w', ec='none'))
+        ax.text(X_TYPE - NODE_W/2 + 0.15, y_type + 0.032, t.replace('Desalination plants', 'Desalination\nplants'), ha='left', va='center', fontsize=6.5, fontweight='bold', color=INK, zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='w', ec='none'))
         ax.text(X_TYPE + NODE_W/2 + 0.03, y_type - 0.012, f'{d:.1f} d\n>{thr:,} ppb', ha='left', va='top',
                 fontsize=5.5, color=INK, linespacing=1.3, zorder=4)
         y_out = y_type
